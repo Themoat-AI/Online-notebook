@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scratchwork</title>
+<meta name="claude:search" content="A notebook for competition math mistakes and tricks. Photograph a contest problem and your handwritten attempt; Claude marks the lines that worked, finds the one where it went wrong, and gives a hint before any solution. Pages are filed by topic, mistake, trick and status, with weekly retries, warm-up problems and tallies. Looks like a yellow legal pad with red-pen marks. Also: math error log, mistake journal.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="scratchwork.css">
+</head>
+<body>
+<header>
+  <a class="name" href="#new">Scratchwork</a>
+  <nav aria-label="Notebook sections">
+    <a href="#new">New page</a>
+    <a href="#notebook">Notebook</a>
+    <a href="#retry">Retry <span id="due-count"></span></a>
+    <a href="#tally">Tally</a>
+  </nav>
+  <claude-share></claude-share>
+</header>
+<p id="notice" role="status" hidden></p>
+<main id="view" tabindex="-1"></main>
+<dialog id="zoom" aria-label="Photo, full size"><button type="button">Close</button><img alt=""></dialog>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
