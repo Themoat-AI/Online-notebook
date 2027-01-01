@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Scratchwork</title>
-<meta name="claude:search" content="A notebook for competition math mistakes and tricks. Photograph a contest problem and your handwritten attempt; Claude marks the lines that worked, finds the one where it went wrong, and gives a hint before any solution. Pages are filed by topic, mistake, trick and status, with weekly retries, warm-up problems and tallies. Looks like a yellow legal pad with red-pen marks. Also: math error log, mistake journal.">
+<meta name="claude:search" content="A notebook for competition math mistakes and tricks. Photograph a contest problem and your handwritten attempt; Claude marks what worked, circles the line where it went wrong, and offers three levels of hint. You write the takeaway. Pages file themselves by topic, mistake, trick and status, with a weekly retry quiz, easier warm-ups, weak-spot counts and a printable cheat sheet. Looks like a yellow legal pad with red pen. Also: math error log, mistake journal.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -16,12 +16,19 @@
     <a href="#new">New page</a>
     <a href="#notebook">Notebook</a>
     <a href="#retry">Retry <span id="due-count"></span></a>
-    <a href="#tally">Tally</a>
+    <a href="#weak-spots">Weak spots</a>
   </nav>
   <claude-share></claude-share>
 </header>
 <p id="notice" role="status" hidden></p>
 <main id="view" tabindex="-1"></main>
+<dialog id="crop" aria-labelledby="crop-title">
+  <h2 id="crop-title">Crop to what matters</h2>
+  <p>Drag the corners. Leave out your name, your school and anything off the page.</p>
+  <div class="stage"><canvas></canvas><div class="box"></div></div>
+  <label class="check" for="clean"><input type="checkbox" id="clean"> Remove shadows and whiten the paper</label>
+  <div class="row"><button type="button" class="main" value="use">Use this crop</button><button type="button" value="all">Use the whole photo</button><button type="button" value="cancel">Cancel</button></div>
+</dialog>
 <dialog id="zoom" aria-label="Photo, full size"><button type="button">Close</button><img alt=""></dialog>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script type="module" src="app.js"></script>

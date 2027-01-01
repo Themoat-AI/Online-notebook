@@ -1,9 +1,10 @@
 // Shown to people with an empty notebook and labelled as an example. Never saved.
 export const example = {
-  id: 'example', title: 'Last digit of a big power', created: 0, seen: 0, status: 'stuck',
+  id: 'example', title: 'Last digit of a big power', created: 0, status: 'stuck',
+  level: 0, reached: 0, streak: 0, finishedAt: 0, masteredAt: 0, due: 0, takeaway: '', history: [], doubts: [],
   problemPhotos: [], workPhotos: [], note: "Didn't know what to do with the remainder.",
   problem: 'What is the last digit of $7^{2026}$?',
-  topic: 'Number Theory', mistake: 'Dead End', tricks: ['Find a Pattern', 'Test Small Cases'], tags: ['LastDigit'],
+  topic: 'Number Theory', mistake: 'Dead End', tricks: ['Find a Repeating Cycle', 'Test Small Cases'], tags: ['LastDigit'],
   lines: [
     { text: '$7,\\ 49,\\ 343,\\ 2401$', mark: 'right' },
     { text: 'last digits $7, 9, 3, 1$ then it repeats', mark: 'right' },
@@ -20,6 +21,8 @@ export const example = {
     why: 'After 506 full cycles you are standing at the start of a fresh one, so leftovers cannot be counted from its end.',
   },
   hint: 'Try your remainder rule on $7^6$. It also leaves remainder 2, and you can check it by hand.',
+  nextLine: '$7^{2026}$ and $7^2$ sit at the same spot in the cycle.',
+  shortcut: '$7^2 = 49$ is one less than a multiple of 10. Raise it to the 1013th power, an odd number, and the result is still one less than a multiple of 10.',
   steps: [
     'Your list gives the cycle $7, 9, 3, 1$, which has length 4.',
     '$2026 = 4 \\cdot 506 + 2$, so 506 whole cycles pass and 2 more steps remain.',

@@ -39,3 +39,14 @@ export function strokes(width, height, paths, className) {
   }
   return svg;
 }
+
+export const button = (label, onclick, className = '') => h('button', { type: 'button', className, onclick }, label);
+
+const notice = document.getElementById('notice');
+export function announce(message) {
+  notice.textContent = message;
+  notice.hidden = !message;
+}
+
+// app.js owns routing; other modules ask for a fresh draw through this.
+export const screen = { redraw() {} };

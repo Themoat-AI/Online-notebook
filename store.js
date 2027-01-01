@@ -2,6 +2,7 @@
 const use = name => window.claude?.use ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
 
 export const sampleReady = use('sample');
+export const downloadsReady = use('downloads');
 export const dictationReady = use('dictation');
 const assetsReady = use('assets');
 
@@ -10,11 +11,11 @@ const listeners = new Set();
 const pendingWrites = new Map();
 let shelf = null;
 
-export const status = { saving: false, loaded: false };
+export const status = { loaded: false };
 export const onChange = fn => listeners.add(fn);
 const tell = () => listeners.forEach(fn => fn());
 
-export async function open(onTrouble) {
+export async function open(onTrouble, upgrade) {
   const [db, user] = await Promise.all([use('db'), use('user')]);
   const id = user && await user.id().catch(() => null);
   if (!db || !id) {
@@ -30,9 +31,8 @@ export async function open(onTrouble) {
       onTrouble('');
     }
     cards.clear();
-    snap.docs.forEach(d => cards.set(d.id, { ...structuredClone(d.data()), id: d.id }));
+    snap.docs.forEach(d => cards.set(d.id, upgrade({ ...structuredClone(d.data()), id: d.id })));
     status.loaded = true;
-    status.saving = true;
     tell();
   }, () => {
     clearTimeout(slow);
@@ -67,18 +67,4 @@ export async function storePhotos(blobs) {
   if (!assets || !shelf) return [];
   const done = await Promise.allSettled(blobs.map(b => assets.upload(b, { type: 'image/jpeg' })));
   return done.filter(r => r.status === 'fulfilled').map(r => r.value.id);
-}
-
-export async function shrink(file) {
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  const pen = canvas.getContext('2d');
-  pen.fillStyle = '#fff';
-  pen.fillRect(0, 0, canvas.width, canvas.height);
-  pen.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-  return new Promise((ok, no) => canvas.toBlob(b => (b ? ok(b) : no(new Error('encode'))), 'image/jpeg', 0.86));
 }
