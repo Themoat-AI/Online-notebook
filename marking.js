@@ -188,6 +188,9 @@ export function explain(error) {
     case 'not_granted': return 'Claude needs your permission to read this. Reload the page and choose Allow when asked.';
     case 'sampling_disabled': case 'capability_disabled': case 'not_declared': return 'Claude is switched off for this account, so nothing can be marked here.';
     case 'images_unavailable': return 'This view cannot send photos. Type the problem instead.';
+    case 'needs_setup': return 'Marking is not set up on this site yet. In Vercel, add ANTHROPIC_API_KEY and a NOTEBOOK_PASSCODE of 10 or more characters, then redeploy.';
+    case 'bad_key': return 'The Claude key on this site was rejected. Check ANTHROPIC_API_KEY in Vercel, then redeploy.';
+    case 'no_credit': return 'The Claude account behind this site is out of credit. Add some in the Claude Console.';
     case 'image_rejected': return 'One of those photos could not be opened. Use a JPEG or PNG under 20 MB.';
     case 'session_expired': return 'You were signed out. Sign in to Claude again, then retry.';
     case 'refused': return 'Claude would not mark this one. Check that the photo shows a math problem.';

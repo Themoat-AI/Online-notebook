@@ -201,6 +201,12 @@ h4 { margin: 18px 0 6px; font-size: 17px; line-height: 1.2; }
 .strokes { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .bars path { fill: none; stroke: var(--pen); stroke-width: 2.5; stroke-linecap: round; }
 
+#passcode { border: 0; padding: 24px; width: min(440px, 94vw); background: var(--paper); color: var(--ink); }
+#passcode h2 { margin-bottom: 8px; }
+#passcode::backdrop { background: #000b; }
+.backup { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 24px; }
+.backup h2 { margin-bottom: 8px; }
+.backup [role=status] { margin-top: 12px; }
 #crop { border: 0; padding: 20px; width: min(760px, 96vw); background: var(--paper); color: var(--ink); }
 #crop h2 { margin-bottom: 6px; }
 .stage { position: relative; width: min(100%, calc(58vh * var(--shape, 1))); margin: 0 auto 12px; touch-action: none; overflow: hidden; }

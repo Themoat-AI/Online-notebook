@@ -29,6 +29,16 @@
   <label class="check" for="clean"><input type="checkbox" id="clean"> Remove shadows and whiten the paper</label>
   <div class="row"><button type="button" class="main" value="use">Use this crop</button><button type="button" value="all">Use the whole photo</button><button type="button" value="cancel">Cancel</button></div>
 </dialog>
+<dialog id="passcode" aria-labelledby="passcode-title">
+  <form method="dialog">
+    <h2 id="passcode-title">Notebook passcode</h2>
+    <p>Marking uses the owner's Claude credit, so this site asks once per browser.</p>
+    <label for="passcode-field">Passcode</label>
+    <input type="password" id="passcode-field" required autocomplete="current-password">
+    <p class="error" role="alert"></p>
+    <div class="row"><button class="main" value="ok">Continue</button><button type="button" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
 <dialog id="zoom" aria-label="Photo, full size"><button type="button">Close</button><img alt=""></dialog>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script type="module" src="app.js"></script>

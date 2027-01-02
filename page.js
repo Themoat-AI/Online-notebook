@@ -35,12 +35,13 @@ function asking(label, waiting, work) {
 }
 
 export function photo(id, label) {
-  const img = h('img', { src: `/_blob/${id}`, alt: label, loading: 'lazy' });
+  const img = h('img', { alt: label });
   const open = h('button', { type: 'button', className: 'photo', 'aria-label': `${label}, view full size`, onclick: () => {
     Object.assign(zoom.querySelector('img'), { src: img.src, alt: label });
     zoom.showModal();
   } }, img);
   img.addEventListener('error', () => open.replaceWith(h('p', { className: 'aside' }, 'This photo is missing.')));
+  store.showPhoto(img, id);
   return open;
 }
 

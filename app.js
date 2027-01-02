@@ -51,6 +51,5 @@ const start = saved => {
 };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ typedProblem: draft.typedProblem, note: draft.note }));
-const begin = () => (hot?.ready ? hot.ready(start) : start(hot?.data));
-if (document.readyState === 'complete') begin();
-else window.addEventListener('DOMContentLoaded', begin, { once: true });
+if (hot?.ready) hot.ready(start);
+else start(hot?.data);

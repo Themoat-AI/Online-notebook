@@ -1,6 +1,7 @@
 import { h, math, button } from './dom.js';
 import { TOPICS, MISTAKES, TRICKS } from './marking.js';
 import { STATUS, filter, finished, newestFirst, tagsOf, squash, shortDate, plural, badge } from './cards.js';
+import { backupSection } from './backup.js';
 import * as store from './store.js';
 
 export function indexRow(card, why) {
@@ -8,7 +9,7 @@ export function indexRow(card, why) {
   const reason = typeof why === 'string' ? why : '';
   const headline = card.takeaway ? math('strong', card.takeaway) : h('strong', {}, finished(card) ? 'Finished. Now write down the trick.' : 'Trick still hidden. Go finish this one.');
   return h('li', {}, h('a', { href: `#p-${card.id}` },
-    cover ? h('img', { src: `/_blob/${cover}`, alt: '', loading: 'lazy' }) : math('span', card.problem, { className: 'cover' }),
+    cover ? store.showPhoto(h('img', { alt: '' }), cover) : math('span', card.problem, { className: 'cover' }),
     h('span', { className: 'gist' }, h('span', { className: 'small' }, card.title), headline,
       reason ? h('span', { className: 'small' }, reason) : finished(card) && card.trap && math('span', card.trap, { className: 'trap' })),
     h('span', { className: 'state' }, badge(card), h('span', { className: 'small' }, shortDate(card.created)))));
@@ -46,5 +47,5 @@ export function notebook() {
   draw();
   return [h('section', { className: 'below' }, h('h1', {}, 'Notebook'),
     h('div', { className: 'finder' }, tabs, h('label', { htmlFor: 'find' }, 'Search'),
-      h('input', { id: 'find', type: 'search', value: filter.find, placeholder: 'remainder, triangles, #Parity', oninput: e => { filter.find = e.target.value; draw(); } })), results)];
+      h('input', { id: 'find', type: 'search', value: filter.find, placeholder: 'remainder, triangles, #Parity', oninput: e => { filter.find = e.target.value; draw(); } })), results, backupSection())];
 }
